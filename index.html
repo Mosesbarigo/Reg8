@@ -1,0 +1,2797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>School Registration System with Dynamic Districts</title>
+<!-- Your existing styles -->
+<style>
+/* Static header for school name */
+.school-header {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.0);
+  z-index: 9999;
+  text-align: center;
+}
+
+/* Style for the logo image */
+.school-logo {
+  height: 100px; /* adjust as needed */
+  width: auto;
+  margin-right: 20px;
+  padding-top:0px; 
+}
+.school-header h1 {
+  margin: 0;
+  font-family: Britannic Bold;
+  font-size: 50px;
+  font-weight: bold;
+  color: green;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+/* Responsive adjustments for small screens */
+@media (max-width: 600px) {
+  .school-header h1 {
+    font-size: 30px; /* smaller size for mobile devices */
+    word-wrap: break-word; /* ensure long words break to fit */
+    text-align: center; /* optional: center text for better appearance on small screens */
+  }
+}
+    
+    
+/* Existing styles from your original code */
+h1 {
+  font-family: 'Britannic Bold', Arial, sans-serif; /* Fallback fonts */
+  font-size: 8vw; /* Responsive font size based on viewport width */
+  font-weight: bold;
+  color: green;
+  text-align: center;
+  margin-top: 20px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Adds shadow to text */
+  word-wrap: break-word; /* Ensures long words break to prevent overflow */
+}
+
+/* Optional: For very small screens, set a minimum font size */
+@media (max-width: 300px) {
+  h1 {
+    font-size: 12px; /* Minimum font size for tiny screens */
+  }
+}    
+    
+
+#registrationForm {
+  position: relative;
+  padding: 5px;
+  border-radius: 0px;
+  background-image: url('images/Sub2.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: rgba(255, 255, 255, 0.5);
+  background-blend-mode: lighten;
+  border: 1px solid blue;
+  
+}
+
+#registrationForm1 {
+ position: fixed;
+  top: 0;
+  width: 97%;
+  padding: 5px;
+  border-radius: 0;
+  background-image: url('Images/Sub7.JPG');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: rgba(255, 255, 255, 0.1);
+  background-blend-mode: lighten;
+  border: 1px solid grey;
+  z-index: 999;
+  box-sizing: border-box; /* Ensure padding doesn't overflow */
+} 
+   
+    
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+  text-align: center;
+}
+    
+    
+h2 {
+  background-color: dimgrey;
+  color: white;
+  padding: 1px;
+  text-align: center;
+  'border-radius: 10px;
+  border: 2px solid black;
+}
+    
+h3 {
+  background-color: black;
+  padding: 1px;
+  text-align: center;
+  border-radius: 10px;
+  color: white;
+} 
+       
+.section {
+  margin-bottom: 20px;
+}
+label {
+  display: block;
+  margin-top: 5px;
+  text-align: center;
+  color: blue;
+  font-weight: 600;
+  font-family: Arial;
+}
+input, select {
+  width: 25%;
+  padding: 5px;
+  margin: 0 auto;
+}
+button {
+  margin-top: 10px;
+  padding: 5px 15px;
+
+    
+}
+#output {
+  margin-top: 30px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  margin-left: auto;
+  margin-right: auto;
+}
+th, td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+}
+
+ 
+    
+    
+/* Style for the input fields with glow effect */
+input[type="text"] {
+  display: block; /* Make each input on its own line */
+  width: 300px; /* Adjust as needed */
+  padding: 8px 12px;
+  margin-bottom: 10px; /* Small space between inputs */
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  box-sizing: border-box;
+  border-color: green;
+  /* Add glow effect */
+  box-shadow: 0 0 5px 1px green;
+  transition: box-shadow 0.3s ease;
+}
+
+/* Optional: Enhance glow on focus */
+input[type="text"]:focus {
+  box-shadow: 0 0 6px 2px green;
+}  
+    
+    
+    
+    
+#status {
+  width: 300px; /* Adjust the width as needed */
+  max-width: 105%; /* Optional: prevent overflow on smaller screens */
+  height: 35px; /* Adjust the height as needed */
+  border-radius:5px;
+  margin-top: 2px; /* Adjust the value as needed for spacing from top */
+  box-shadow: 0 0 5px 1px green;
+  transition: box-shadow 0.3s ease;
+}
+    
+#Date {
+  width: 300px; /* Adjust the width as needed */
+  max-width: 105%; /* Optional: prevent overflow on smaller screens */
+  height: 35px; /* Adjust the height as needed */
+  box-sizing: border-box; /* Ensures padding and border are included in total size */
+  border-radius:5px;
+  margin-top: 2px; /* Adjust the value as needed for spacing from top */
+  box-shadow: 0 0 5px 1px green;
+  transition: box-shadow 0.3s ease;
+}  
+    
+ #Sex {
+  width: 300px; /* Adjust the width as needed */
+  max-width: 105%; /* Optional: prevent overflow on smaller screens */
+  height: 35px; /* Adjust the height as needed */
+  box-sizing: border-box; /* Ensures padding and border are included in total size */
+  border-radius:5px;
+  margin-top: -20px; /* Adjust the value as needed for spacing from top */
+  box-shadow: 0 0 5px 1px green;
+  transition: box-shadow 0.3s ease;
+}     
+
+ #dob {
+  width: 300px; /* Adjust the width as needed */
+  max-width: 105%; /* Optional: prevent overflow on smaller screens */
+  height: 35px; /* Adjust the height as needed */
+  box-sizing: border-box; /* Ensures padding and border are included in total size */
+  border-radius:5px;
+  margin-top: -20px; /* Adjust the value as needed for spacing from top */
+  box-shadow: 0 0 5px 1px green;
+  transition: box-shadow 0.3s ease;
+}     
+       
+  #homeProvince {
+  width: 300px; /* Adjust the width as needed */
+  max-width: 105%; /* Optional: prevent overflow on smaller screens */
+  height: 35px; /* Adjust the height as needed */
+  box-sizing: border-box; /* Ensures padding and border are included in total size */
+  border-radius:5px;
+  margin-top: -20px; /* Adjust the value as needed for spacing from top */
+  box-shadow: 0 0 5px 1px green;
+  transition: box-shadow 0.3s ease;
+}      
+    
+#district {
+  width: 300px; /* Adjust the width as needed */
+  max-width: 105%; /* Optional: prevent overflow on smaller screens */
+  height: 35px; /* Adjust the height as needed */
+  box-sizing: border-box; /* Ensures padding and border are included in total size */
+  border-radius:5px;
+  margin-top: -20px; /* Adjust the value as needed for spacing from top */
+  box-shadow: 0 0 5px 1px green;
+  transition: box-shadow 0.3s ease;
+}    
+    
+#residence {
+  width: 300px; /* Adjust the width as needed */
+  max-width: 105%; /* Optional: prevent overflow on smaller screens */
+  height: 35px; /* Adjust the height as needed */
+  box-sizing: border-box; /* Ensures padding and border are included in total size */
+  border-radius:5px;
+  box-shadow: 0 0 5px 1px green;
+  transition: box-shadow 0.3s ease;
+ 
+} 
+    
+#christianity {
+  width: 300px; /* Adjust the width as needed */
+  max-width: 105%; /* Optional: prevent overflow on smaller screens */
+  height: 35px; /* Adjust the height as needed */
+  box-sizing: border-box; /* Ensures padding and border are included in total size */
+  border-radius: 5px;
+  margin-top: -20px; /* Adjust the value as needed for spacing from top */
+  box-shadow: 0 0 5px 1px green;
+  transition: box-shadow 0.3s ease;
+}
+    
+#Living {
+  width: 300px; /* Adjust the width as needed */
+  max-width: 105%; /* Optional: prevent overflow on smaller screens */
+  height: 35px; /* Adjust the height as needed */
+  box-sizing: border-box; /* Ensures padding and border are included in total size */
+  border-radius:5px;
+  margin-top: -20px; /* Adjust the value as needed for spacing from top */
+  box-shadow: 0 0 5px 1px green;
+  transition: box-shadow 0.3s ease;
+}     
+    
+
+    
+    
+    
+</style>
+</head>
+
+<!-- Include Chart.js and jsPDF libraries -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<body>
+
+    <br><br><br><br><br><br><br><br><br>
+<form id="registrationForm1">
+
+<input type="text" id="searchInput" placeholder="Enter Full Name or ID" list="nameSuggestions" />
+<datalist id="nameSuggestions"></datalist>
+    
+<button type="button" onclick="clearForm()">Clear</button>
+<button type="button" id="searchBtn">Search</button>
+<button type="button" id="deleteBtn">Delete</button>
+    
+<button type="button" onclick="clearSystemData()" style="background-color: black; color: white; padding: 6px 16px; border: 1px solid blue; border-radius: 4px; cursor: pointer;">Clear All Data</button>
+
+<button type="button" onclick="saveCurrentStudentIDPhoto()" style="background-color: darkcyan; color: white; padding: 6px 16px; border: 1px solid blue; border-radius: 4px; cursor: pointer;">Export ID Photo</button>
+
+<button type="button" onclick="saveStudentInfoAsPDF()" style="background-color: darkcyan; color: white; padding: 6px 16px; border: 1px solid blue; border-radius: 4px; cursor: pointer;">Profile</button>
+
+<button type="button" onclick="generateIDCard()" style="background-color: darkcyan; color: white; padding: 6px 16px; border: 1px solid blue; border-radius: 4px; cursor: pointer;">ID Card</button><br><br>
+    
+
+<input type="text" id="classPdfInput" placeholder="Enter Class (e.g., 3A)" />
+    
+
+ <button type="button" onclick="generateClassListPdf()" style="background-color: lightblue; color: blue; padding: 6px 16px; border: 1px solid blue; border-radius: 4px; cursor: pointer;">Students List </button>   
+    
+ <button type="button" onclick="generatePaymentPdf()" style="background-color: lightblue; color: blue; padding: 6px 16px; border: 1px solid blue; border-radius: 4px; cursor: pointer;">School fee list</button>   
+    
+ <button type="button" onclick="generateSchoolFeeSummary()" style="background-color: darkorange; color: white; padding: 6px 16px; border: 1px solid blue; border-radius: 4px; cursor: pointer;">School fee list (Overal) </button>     
+  
+ <button type="button" onclick="generateStatisticsPdf()" style="background-color: darkorange; color: white; padding: 6px 16px; border: 1px solid blue; border-radius: 4px; cursor: pointer;">Demographics Report </button> 
+
+<button type="button" onclick="exportIDPhotos()" style="background-color: darkorange; color: white; padding: 6px 16px; border: 1px solid blue; border-radius: 4px; cursor: pointer;">Export ALL ID Photos</button>
+
+<button type="button" id="exportBtn" style="background-color: green; color: white; padding: 6px 16px; border: 1px solid black; border-radius: 4px; cursor: pointer;">CSV file</button>
+
+
+
+<div id="searchResults"></div>
+
+
+</form>
+    
+    
+    
+
+<br>
+    
+    
+<!-- Registration Form -->
+<form id="registrationForm">
+<h2>ADMISSION INFORMATION</h2>
+<!-- Status -->
+    
+    
+    
+<div class="section">
+
+<select id="status" name="status" required>
+  <option value="">Select status</option>
+  <option value="New">New</option>
+  <option value="Transfer In">Transfer In</option>
+  <option value="Continuing">Continuing</option>
+  <option value="Transfer Out">Transfer Out</option>
+  <option value="Widthdraw">Widthdraw</option>
+  <option value="Left School">Left School</option>
+</select><br><br> 
+
+<input type="text" id="Class" name="Class" placeholder="Class" required />  
+<input type="date" id="Date" name="Date" placeholder="Date" required /><br><br>
+<input type="text" id="idNo" name="idNo" placeholder="ID No" required />
+
+    
+
+</div>
+
+<!-- STUDENT INFORMATION -->
+<div class="section">
+<h2>STUDENT INFORMATION</h2>
+    
+    
+<input type="text" id="firstName" name="firstName" placeholder="First Name" required oninput="this.value = this.value.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());" />   
+    
+<input type="text" id="surname" name="surname" placeholder="Surname"required 
+  oninput="this.value = this.value.toUpperCase();" />
+    
+<input type="text" id="fullname" name="fullname" placeholder="Full Name" readonly />
+    
+<label for="idNo">Upload Student ID Photo</label>
+<input type="file" id="idPhoto" name="idPhoto" placeholder="ID Photo" accept="image/*" /><br>
+<img id="idPhotoPreview" src="" alt="ID Photo Preview" style="display:none; max-width:200px; margin:10px auto;"/><br>
+
+  
+<select type="text" id="Sex" name="Sex" required>
+    
+  <option value="">Select Sex</option>
+  <option value="Male">Male</option>
+  <option value="Female">Female</option>
+</select><br><br>
+
+
+<input type="date" id="dob" name="dob" placeholder="DOB" required /> <br><br>
+
+<select type="text" id="homeProvince" name="homeProvince" required>
+
+  <option value="">Select Home province</option>
+  <option value="EHP">EHP</option>
+  <option value="Chimbu">Chimbu</option>
+  <option value="Jiwaka">Jiwaka</option>
+  <option value="WHP">WHP</option>
+  <option value="Huli">Huli</option>
+  <option value="SHP">SHP</option>
+  <option value="Morobe">Morobe</option>
+  <option value="Madang">Madang</option>
+  <option value="East Sepik">East Sepik</option>
+  <option value="Sandaun">Sandaun</option>
+  <option value="Western">Western</option>
+  <option value="Gulf">Gulf</option>
+  <option value="Central">Central</option>
+  <option value="NCDC">NCDC</option>
+  <option value="Oro">Oro</option>
+  <option value="Miline Bay">Miline Bay</option>
+  <option value="WNB">WNB</option>
+  <option value="ENB">ENB</option>
+  <option value="New Ireland">New Ireland</option>
+  <option value="Manus">Manus</option>
+  <option value="ABG">ABG</option>
+</select><br><br>
+
+    
+<select id="district" name="district" disabled required> 
+  <option value="">Select District</option>
+</select><br><br>
+
+<input type="text" id="village" name="village" placeholder="Village" required 
+       oninput="this.value = this.value.replace(/\b\w/g, l => l.toUpperCase())" />  
+
+<select id="residence" name="residence" required> 
+
+  <option value="">Select Residence</option>
+  <option value="Eriku">Eriku</option>
+  <option value="Town">Town</option>
+  <option value="Main Market">Main Market</option>
+  <option value="China Town">China Town</option>
+  <option value="Back-road">Back-road</option>
+  <option value="Buimo Road">Buimo Road</option>
+</select><br><br>
+
+<select id="christianity" name="christianity" required> 
+    
+  <option value="">Select Christianity</option>
+  <option value="Catholic">Catholic</option>
+  <option value="SDA">SDA</option>
+  <option value="ELC">ELC</option>
+  <option value="Baptist">Baptist</option>
+  <option value="AOG">AOG</option>
+  <option value="EBC">EBC</option>
+</select><br>
+</div>
+
+<select id="Living" name="Living" required> 
+    
+<option value="">Select Living with</option>
+  <option value="Biological parents">Biological parents</option>
+  <option value="Sibling">Sibling</option>
+  <option value="Single parent">Single parent</option>
+  <option value="Grand parents">Grand parents</option>
+  <option value="Relatives">Relatives</option>
+  <option value="Non-relatives">Non-relatives</option>
+</select>
+
+<!-- FATHER'S INFORMATION -->
+<div class="section">
+<h2>FATHER'S INFORMATION</h2>
+
+<input type="text" id="fatherName" name="fatherName" placeholder="Father's Name" required
+   oninput="this.value = this.value.replace(/\b\w/g, l => l.toUpperCase())" />    
+    
+<input type="text" id="fatherOccupation" name="fatherOccupation" placeholder="Father's Occupation" required
+     oninput="this.value = this.value.replace(/\b\w/g, l => l.toUpperCase())" /> 
+    
+<input type="text" id="fatherEmployer" name="fatherEmployer" placeholder="Father's Employer" required
+       oninput="this.value = this.value.replace(/\b\w/g, l => l.toUpperCase())" /> 
+    
+<input type="text" id="fatherContact" name="fatherContact" placeholder="Father's Contact" required/> 
+
+
+</div>
+
+<!-- MOTHER'S INFORMATION -->
+<div class="section">
+<h2>MOTHER'S INFORMATION</h2>
+    
+<input type="text" id="motherName" name="motherName" placeholder="Mothers' Name" required 
+    oninput="this.value = this.value.replace(/\b\w/g, l => l.toUpperCase())" /> 
+    
+<input type="text" id="motherOccupation" name="motherOccupation" placeholder="Mothers' Occupation" required 
+    oninput="this.value = this.value.replace(/\b\w/g, l => l.toUpperCase())" /> 
+    
+<input type="text" id="motherEmployer" name="motherEmployer" placeholder="Mothers' Employer" required 
+    oninput="this.value = this.value.replace(/\b\w/g, l => l.toUpperCase())" /> 
+    
+<input type="text" id="motherContact" name="motherContact" placeholder="Mothers' Contact" required />
+
+</div>
+
+<!-- GUARDIAN'S INFORMATION -->
+<div class="section" id="guardianInfo" style="display:none;">
+<h2>GUARDIAN'S INFORMATION</h2>
+
+ <input type="text" id="guardianName" name="guardianName" placeholder="Guardian's Contact" required
+      oninput="this.value = this.value.replace(/\b\w/g, l => l.toUpperCase())" />    
+
+ <input type="text" id="guardianOccupation" name="guardianOccupation" placeholder="Guardian's Occupation" required
+     oninput="this.value = this.value.replace(/\b\w/g, l => l.toUpperCase())" /> 
+
+ <input type="text" id="guardianEmployer" name="guardianEmployer" placeholder="Guardian's Employer" required 
+       oninput="this.value = this.value.replace(/\b\w/g, l => l.toUpperCase())" />   
+
+ <input type="text" id="guardianContact" name="guardianContact" placeholder="Guardian's Contact" required />
+
+    
+</div>
+
+<!-- TRANSFER IN INFORMATION -->
+<div class="section" id="transferInfo" style="display:none;">
+<h2>TRANSFER IN INFORMATION</h2>
+
+ <input type="text" id="school" name="school" placeholder="School" required  
+oninput="this.value = this.value.replace(/\b\w/g, l => l.toUpperCase())" /> 
+
+ <input type="text" id="year" name="year" placeholder="Year" required /> 
+ <input type="text" id="transferClass" name="transferClass" placeholder="Class" required /> 
+
+ <input type="text" id="reasons" name="reasons" placeholder="Reasons" required /> 
+
+</div>
+
+<!-- SCHOOL FEE INFORMATION -->
+<div class="section" id="SchoolfeesInfo" style="required">
+<h2>SCHOOL FEE INFORMATION</h2>
+     
+<label for="Total">Tuition Fee Payable</label>
+<input type="text" id="Total" name="Total" placeholder="Tuition fee Payable" required /> 
+
+       
+<label for="Balance" style="color: red;">Balance</label>
+<input type="text" id="Balance" name="Balance" placeholder="Balance" readonly /> 
+
+    
+    
+<label for="A">1st Payment</label> 
+<input type="text" id="A" name="1st" placeholder="School Fee Amount" />
+<input type="text" id="A1" name="Reff1" style="background-color: lightgoldenrodyellow;" placeholder="Receipt No.1" />
+
+<label for="B">2nd Payment</label>
+<input type="text" id="B" name="2nd" placeholder="School Fee Amount" />
+<input type="text" id="B1" name="Reff2" style="background-color: lightgoldenrodyellow;" placeholder="Receipt No.2" />
+    
+<label for="C">3rd Payment</label>
+<input type="text" id="C" name="3rd" placeholder="School Fee Amount" />
+<input type="text" id="C1" name="Reff3" style="background-color: lightgoldenrodyellow;" placeholder="Receipt No.3" />
+    
+<label for="D">4th Payment</label>
+<input type="text" id="D" name="4th" placeholder="School Fee Amount" />
+<input type="text" id="D1" name="Reff4" style="background-color: lightgoldenrodyellow;" placeholder="Receipt No.4" />
+    
+<label for="E">5th Payment</label>
+<input type="text" id="E" name="5th" placeholder="School Fee Amount" />
+<input type="text" id="E1" name="Reff5" style="background-color: lightgoldenrodyellow;" placeholder="Receipt No.5" />
+   
+<label for="F">6th Payment</label>
+<input type="text" id="F" name="6th" placeholder="School Fee Amount" />
+<input type="text" id="F1" name="Reff6" style="background-color: lightgoldenrodyellow;" placeholder="Receipt No.6" />
+
+<label for="G">7th Payment</label>
+<input type="text" id="G" name="7th" placeholder="School Fee Amount" />
+<input type="text" id="G1" name="Reff7" style="background-color: lightgoldenrodyellow;" placeholder="Receipt No.7" />
+    
+<label for="H">8th Payment</label>
+<input type="text" id="H" name="8th" placeholder="School Fee Amount" />
+<input type="text" id="H1" name="Reff8" style="background-color: lightgoldenrodyellow;" placeholder="Receipt No.8" />
+    
+    
+</div>
+
+    <button type="submit">Submit Data</button>
+</form>
+
+<div id="output"></div>
+
+
+    
+    
+    
+    
+<!-- Scripts --------------------------------------------------------------------------------------------->
+<script>
+// Declare the storage array
+// Load existing data from localStorage or initialize as empty array
+const students = JSON.parse(localStorage.getItem('studentsData')) || [];
+// Variable to keep track of record being edited
+let currentEditId = null;
+
+
+   // Generate a 4-digit number on page load
+function generateID() {
+  const randomNum = Math.floor(1000 + Math.random() * 9000);
+  return randomNum;
+} 
+
+
+// Populate districts based on selected province
+const districtSelect = document.getElementById('district');
+const homeProvinceSelect = document.getElementById('homeProvince');
+
+const districtsByProvince = {
+  'EHP': ['Obura-wonenara','Kainantu', 'Okapa','Henganofi', 'Ungai Bena', 'Lufa','Daulo', 'Goroka'],
+  'Morobe': ['Lae','Finshafen','Tewai-Siasi','Bulolo', 'Wau-waria', 'Huon Gulf', 'Menyamya', 'Markham'],
+  'Central': ['Abau','Goilala', 'Hiri-Koiari', 'Rigo'],
+  'Gulf': ['Kerema','Kikori'],
+  'Miline Bay': ['Alotau', 'Esa-ala', 'Kiriwina Goodenough', 'Samarai Murua'],
+  'Oro': ['Ijivitari', 'Sohe'],
+  'Western': ['North Fly', 'Middle Fly', 'South-Fly'],
+  'Enga': ['Kandep', 'Kompiam Ambum', 'Lagaip-Pogera','Wabag','Wapenamanda'],
+  'Chimbu': ['Chuave', 'Gumine', 'Karimui-Nomane','Kerowagi','Kundiawa','Sinasina Yonggumulg'],
+  'Hela': ['Tari-pori', 'Komo Magarima', 'Korobe Lake Kopiago'],
+  'SHP': ['Mendi Munihu', 'Nipa Kutubu'],
+  'WHP': ['Mul Baiyer', 'Dei', 'Hagen','Tambul Nebilyer'],    
+  'Jiwaka': ['Anglimp-South Whagi', 'Jimi', 'North Whagi'], 
+  'East Sepik': ['Ambunti Dreikikir', 'Angopram', 'Maprik','Wewak','Wosera Gawi','Yangoru Sausia'], 
+  'Madang': ['Bogia', 'Madang', 'Middle Ramu','Rai Coast','Sumkar','Usino-Bundi'],
+  'Sandaun': ['Aitape Lumi', 'Nuku', 'Telefomin','Vanimo-Green'],
+  'ABG': ['Central Bougainville', 'North Bougainville', 'South Bougainville'], 
+  'ENB': ['Gazelle', 'Kokopo', 'Pomio','Rabaul'],
+  'Manus': ['Manus'],
+  'New Ireland': ['Kavieng', 'Namatanai'],
+  'WNB': ['Kandrian Gloucester', 'Talasea']
+};
+
+// District population based on province
+homeProvinceSelect.addEventListener('change', () => {
+  const selectedProvince = homeProvinceSelect.value;
+  districtSelect.innerHTML = '';
+  if (districtsByProvince[selectedProvince]) {
+    districtSelect.disabled = false;
+    const defaultOption = document.createElement('option');
+    defaultOption.value = '';
+    defaultOption.textContent = 'Select District';
+    districtSelect.appendChild(defaultOption);
+    districtsByProvince[selectedProvince].forEach(d => {
+      const opt = document.createElement('option');
+      opt.value = d;
+      opt.textContent = d;
+      districtSelect.appendChild(opt);
+    });
+  } else {
+    districtSelect.disabled = true;
+    const defaultOption = document.createElement('option');
+    defaultOption.value = '';
+    defaultOption.textContent = 'Select District';
+    districtSelect.appendChild(defaultOption);
+  }
+});
+
+// Toggle Transfer In section
+const statusSelect = document.getElementById('status');
+const transferDiv = document.getElementById('transferInfo');
+function toggleTransferSection() {
+  if (statusSelect.value === 'Transfer In') {
+    transferDiv.style.display = 'block';
+  } else {
+    transferDiv.style.display = 'none';
+  }
+}
+statusSelect.addEventListener('change', toggleTransferSection);
+window.addEventListener('load', toggleTransferSection);
+
+// Toggle Guardian section
+const livingSelect = document.getElementById('Living');
+const guardianSection = document.getElementById('guardianInfo');
+
+const showGuardianValues = [
+  'Grand parents',
+  'Relatives',
+  'Non-relatives',
+  'Sibling'
+];
+
+function toggleGuardianSection() {
+  if (showGuardianValues.includes(livingSelect.value)) {
+    guardianSection.style.display = 'block';
+  } else {
+    guardianSection.style.display = 'none';
+  }
+}
+livingSelect.addEventListener('change', toggleGuardianSection);
+window.addEventListener('load', toggleGuardianSection);
+
+// Handle form submission: Save or Update data
+const form = document.getElementById('registrationForm');
+
+    
+    
+    
+    
+form.addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  // Update fullname
+  document.getElementById('fullname').value = document.getElementById('firstName').value + ' ' + document.getElementById('surname').value;
+
+  // Prepare data object
+  const formData = {
+    // ... (collect other fields as before)
+    status: document.getElementById('status').value,
+    firstName: document.getElementById('firstName').value,
+    surname: document.getElementById('surname').value,
+    fullName: document.getElementById('fullname').value,
+    sex: document.getElementById('Sex').value,
+    class: document.getElementById('Class').value,
+    date: document.getElementById('Date').value,
+    dob: document.getElementById('dob').value,
+    idNo: document.getElementById('idNo').value,
+    homeProvince: document.getElementById('homeProvince').value,
+    district: document.getElementById('district').value,
+    village: document.getElementById('village').value,
+    residence: document.getElementById('residence').value,
+    christianity: document.getElementById('christianity').value,
+    Living: document.getElementById('Living').value,  
+    fatherName: document.getElementById('fatherName').value,
+    fatherOccupation: document.getElementById('fatherOccupation').value,
+    fatherEmployer: document.getElementById('fatherEmployer').value,
+    fatherContact: document.getElementById('fatherContact').value,
+    motherName: document.getElementById('motherName').value,
+    motherOccupation: document.getElementById('motherOccupation').value,
+    motherEmployer: document.getElementById('motherEmployer').value,
+    motherContact: document.getElementById('motherContact').value,
+    guardianName: document.getElementById('guardianName').value,
+    guardianOccupation: document.getElementById('guardianOccupation').value,
+    guardianEmployer: document.getElementById('guardianEmployer').value,
+    guardianContact: document.getElementById('guardianContact').value,
+    school: document.getElementById('school').value,
+    year: document.getElementById('year').value,
+    transferClass: document.getElementById('transferClass').value,
+    reasons: document.getElementById('reasons').value,
+    Total: document.getElementById('Total').value,
+    Balance: document.getElementById('Balance').value,
+    A: document.getElementById('A').value,
+    A1: document.getElementById('A1').value,
+    B: document.getElementById('B').value,
+    B1: document.getElementById('B1').value,
+    C: document.getElementById('C').value,
+    C1: document.getElementById('C1').value,
+    D: document.getElementById('D').value,
+    D1: document.getElementById('D1').value,
+    E: document.getElementById('E').value,
+    E1: document.getElementById('E1').value,
+    F: document.getElementById('F').value,
+    F1: document.getElementById('F1').value,
+    G: document.getElementById('G').value,
+    G1: document.getElementById('G1').value,
+    H: document.getElementById('H').value,
+    H1: document.getElementById('H1').value
+  };
+
+const fileInput = document.getElementById('idPhoto');
+const file = fileInput.files[0];
+
+// Function to compress/convert image to Web format
+const compressImage = (file, maxWidth = 800, maxHeight = 600, outputFormat = 'image/webp') => {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+
+    reader.onload = (event) => {
+      const img = new Image();
+      img.onload = () => {
+        // Calculate new dimensions while maintaining aspect ratio
+        let width = img.width;
+        let height = img.height;
+
+        if (width > maxWidth || height > maxHeight) {
+          const aspectRatio = width / height;
+          if (width > height) {
+            width = maxWidth;
+            height = Math.round(maxWidth / aspectRatio);
+          } else {
+            height = maxHeight;
+            width = Math.round(maxHeight * aspectRatio);
+          }
+        }
+
+        // Draw to canvas
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+
+        // Convert canvas to data URL in desired format
+        canvas.toDataURL(outputFormat, 0.7, (dataUrl) => {
+          resolve(dataUrl);
+        });
+        // Alternatively, for older browsers, use:
+        resolve(canvas.toDataURL(outputFormat, 0.7));
+      };
+      img.onerror = () => reject('Image load error');
+      img.src = event.target.result;
+    };
+
+    reader.onerror = () => reject('File reading error');
+    reader.readAsDataURL(file);
+  });
+};
+
+// Proceed function after image processing
+const proceedSave = (photoData) => {
+  if (photoData !== undefined) {
+    formData.idPhotoData = photoData;
+  } else {
+    const existingStudent = students.find(s => s.idNo === currentEditId);
+    if (existingStudent && existingStudent.idPhotoData) {
+      formData.idPhotoData = existingStudent.idPhotoData;
+    } else {
+      formData.idPhotoData = null;
+    }
+  }
+
+  if (currentEditId) {
+    const index = students.findIndex(s => s.idNo === currentEditId);
+    if (index > -1) {
+      students[index] = {...formData};
+      document.getElementById('output').innerHTML = '<p>Record updated successfully!</p>';
+    } else {
+      students.push({...formData});
+      document.getElementById('output').innerHTML = '<p>New record added successfully!</p>';
+    }
+  } else {
+    students.push({...formData});
+    document.getElementById('output').innerHTML = '<p>Data saved successfully!</p>';
+  }
+
+  localStorage.setItem('studentsData', JSON.stringify(students));
+  // Reset form
+  currentEditId = null;
+  form.reset();
+  document.getElementById('idNo').value = generateID();
+  document.getElementById('idPhotoPreview').style.display = 'none';
+  populateDatalist();
+};
+
+if (file) {
+  // Call compression/conversion before proceeding
+  compressImage(file).then((compressedDataUrl) => {
+    proceedSave(compressedDataUrl);
+  }).catch((error) => {
+    alert("Image processing failed. Saving without photo. Error: " + error);
+    proceedSave(undefined);
+  });
+} else {
+  // No new image uploaded
+  proceedSave(undefined);
+}
+    
+});
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+// Search button event
+document.getElementById('searchBtn').addEventListener('click', () => {
+  const query = document.getElementById('searchInput').value.trim().toLowerCase();
+  if (!query) {
+    alert('Please enter a name or ID to search.');
+    return;
+  }
+  const student = students.find(s =>
+    s.idNo.toLowerCase() === query || 
+    (s.fullName && s.fullName.toLowerCase().includes(query))
+  );
+  if (student) {
+    // Populate form fields
+    document.getElementById('status').value = student.status;
+    document.getElementById('firstName').value = student.firstName;
+    document.getElementById('surname').value = student.surname;
+    document.getElementById('fullname').value = student.fullName;
+    document.getElementById('Sex').value = student.sex;
+    document.getElementById('Class').value = student.class;
+    document.getElementById('Date').value = student.date;
+    document.getElementById('dob').value = student.dob; // <-- added
+    document.getElementById('idNo').value = student.idNo;
+    document.getElementById('homeProvince').value = student.homeProvince;
+    // Trigger district load then set district
+    const event = new Event('change');
+    document.getElementById('homeProvince').dispatchEvent(event);
+    setTimeout(() => {
+      document.getElementById('district').value = student.district;
+    }, 100);
+    document.getElementById('village').value = student.village;
+    document.getElementById('residence').value = student.residence;
+    document.getElementById('christianity').value = student.christianity;
+    document.getElementById('Living').value = student.Living;
+
+    document.getElementById('fatherName').value = student.fatherName;
+    document.getElementById('fatherOccupation').value = student.fatherOccupation;
+    document.getElementById('fatherEmployer').value = student.fatherEmployer;
+    document.getElementById('fatherContact').value = student.fatherContact;
+    document.getElementById('motherName').value = student.motherName;
+    document.getElementById('motherOccupation').value = student.motherOccupation;
+    document.getElementById('motherEmployer').value = student.motherEmployer;
+    document.getElementById('motherContact').value = student.motherContact;
+    document.getElementById('guardianName').value = student.guardianName;
+    document.getElementById('guardianOccupation').value = student.guardianOccupation;
+    document.getElementById('guardianEmployer').value = student.guardianEmployer;
+    document.getElementById('guardianContact').value = student.guardianContact;
+    document.getElementById('school').value = student.school;
+    document.getElementById('year').value = student.year;
+    document.getElementById('transferClass').value = student.transferClass;
+    document.getElementById('reasons').value = student.reasons;
+    document.getElementById('Total').value = student.Total;
+    document.getElementById('Balance').value = student.Balance;
+    document.getElementById('A').value = student.A;
+    document.getElementById('A1').value = student.A1;
+    document.getElementById('B').value = student.B;
+    document.getElementById('B1').value = student.B1;
+    document.getElementById('C').value = student.C;
+    document.getElementById('C1').value = student.C1;
+    document.getElementById('D').value = student.D;
+    document.getElementById('D1').value = student.D1;
+    document.getElementById('E').value = student.E;
+    document.getElementById('E1').value = student.E1;
+    document.getElementById('F').value = student.F;
+    document.getElementById('F1').value = student.F1;
+    document.getElementById('G').value = student.G;
+    document.getElementById('G1').value = student.G1;
+    document.getElementById('H').value = student.H;
+    document.getElementById('H1').value = student.H1;
+
+    // Load photo if available
+    if (student.idPhotoData) {
+      document.getElementById('idPhotoPreview').src = student.idPhotoData;
+      document.getElementById('idPhotoPreview').style.display = 'block';
+    } else {
+      document.getElementById('idPhotoPreview').style.display = 'none';
+    }
+
+    // Set currentEditId for update
+    currentEditId = student.idNo;
+
+    document.getElementById('output').innerHTML = '<p>Record loaded.</p>';
+
+  } else {
+    alert('No record found.');
+  }
+});
+
+// ID Photo preview
+document.getElementById('idPhoto').addEventListener('change', function() {
+  const file = this.files[0];
+  const preview = document.getElementById('idPhotoPreview');
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      preview.src = e.target.result;
+      preview.style.display = 'block';
+    }
+    reader.readAsDataURL(file);
+  } else {
+    preview.src = '';
+    preview.style.display = 'none';
+  }
+});
+
+// Update Fullname as first name and surname are typed
+const firstNameInput = document.getElementById('firstName');
+const surnameInput = document.getElementById('surname');
+const fullNameInput = document.getElementById('fullname');
+
+function updateFullname() {
+  fullNameInput.value = firstNameInput.value + ' ' + surnameInput.value;
+}
+
+firstNameInput.addEventListener('input', updateFullname);
+surnameInput.addEventListener('input', updateFullname);
+
+// Clear form function
+function clearForm() {
+  document.getElementById('registrationForm').reset();
+  currentEditId = null; // reset editing state
+ 
+  document.getElementById('idPhotoPreview').style.display = 'none';
+  // hide sections if needed
+  document.getElementById('guardianInfo').style.display = 'none';
+  document.getElementById('transferInfo').style.display = 'none';
+  // clear search input
+  document.getElementById('searchInput').value = '';
+}
+
+// Populate datalist
+function populateDatalist() {
+  const datalist = document.getElementById('nameSuggestions');
+  datalist.innerHTML = '';
+  students.forEach(student => {
+    const option = document.createElement('option');
+    option.value = student.fullName;
+    datalist.appendChild(option);
+  });
+}
+
+// Initialize on page load
+window.addEventListener('load', () => {
+  generateID();
+  populateDatalist();
+});
+
+    
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+// Function to export students data as CSV
+
+  function exportToExcel() {
+  if (students.length === 0) {
+    alert('No data to export.');
+    return;
+  }
+
+  // Define the specific fields you want to include
+  const fields = [
+    'status',
+    'firstName',
+    'surname',
+    'fullName',
+    'sex',
+    'class',
+    'date',
+    'dob',
+    'idNo',
+    'homeProvince',
+    'district',
+    'village',
+    'residence',
+    'christianity',
+    'Living',
+    'fatherName',
+    'fatherOccupation',
+    'fatherEmployer',
+    'fatherContact',
+    'motherName',
+    'motherOccupation',
+    'motherEmployer',
+    'motherContact',
+    'guardianName',
+    'guardianOccupation',
+    'guardianEmployer',
+    'guardianContact',
+    'school',
+    'year',
+    'transferClass',
+    'reasons',
+    'Total',
+    'Balance',
+    'A',
+    'A1',
+    'B',
+    'B1',
+    'C',
+    'C1',
+    'D',
+    'D1',
+    'E',
+    'E1',
+    'F',
+    'F1',
+    'G',
+    'G1',
+    'H',
+    'H1',
+
+  ];
+
+  // Create CSV header row
+  const headers = fields.map(field => {
+    // Optional: capitalize or format header names
+    switch(field) {
+      case 'fullName': return 'Full Name';
+      case 'idNo': return 'ID No.';
+      case 'homeProvince': return 'Home Province';
+      case 'transferClass': return 'Transfer Class';
+      case 'reasons': return 'Reasons';
+      case 'dob': return 'Date of Birth';
+      case 'status': return 'Status';
+      case 'firstName': return 'First Name';
+      case 'surname': return 'Surname';
+      case 'sex': return 'Sex';
+      case 'class': return 'Class';
+      case 'date': return 'Date';
+      case 'village': return 'Village';
+      case 'residence': return 'Residence';
+      case 'christianity': return 'Christianity';
+      case 'Living': return 'Now Living With';     
+      case 'fatherName': return "Father's Name";
+      case 'fatherOccupation': return "Father's Occupation";
+      case 'fatherEmployer': return "Father's Employer";
+      case 'fatherContact': return "Father's Contact";
+      case 'motherName': return "Mother's Name";
+      case 'motherOccupation': return "Mother's Occupation";
+      case 'motherEmployer': return "Mother's Employer";
+      case 'motherContact': return "Mother's Contact";
+      case 'guardianName': return "Guardian's Name";
+      case 'guardianOccupation': return "Guardian's Occupation";
+      case 'guardianEmployer': return "Guardian's Employer";
+      case 'guardianContact': return "Guardian's Contact";
+      case 'school': return 'School';
+      case 'year': return 'year';
+      case 'transferClass': return 'transferClass'; 
+      case 'reasons': return 'reasons';
+      case 'Total': return 'Total';
+      case 'Balance': return 'Balance';
+      case '1st': return '1st';
+      case '2nd': return '2nd';
+      case '3rd': return '3rd';
+      case '4th': return '4th';
+      case '5th': return '5th';
+      case '6th': return '6th';
+      case '7th': return '7th';
+      case '8th': return '8th';
+
+      default: return field;
+    }
+  });
+  const csvRows = [headers.join(',')];
+
+  // Add data rows
+  students.forEach(student => {
+    const row = fields.map(field => {
+      let val = student[field] !== undefined ? student[field] : '';
+      // Escape double quotes
+      const escaped = String(val).replace(/"/g, '""');
+      // Wrap in quotes if it contains comma, quote, or newline
+      if (escaped.search(/("|,|\n)/g) >= 0) {
+        return `"${escaped}"`;
+      }
+      return escaped;
+    });
+    csvRows.push(row.join(','));
+  });
+
+  // Create CSV content and trigger download
+  const csvContent = csvRows.join('\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'students_data.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}  
+    
+    
+    
+
+    
+    
+    
+    
+    
+// Add event listener to the button
+document.getElementById('exportBtn').addEventListener('click', exportToExcel);
+    
+
+    
+    
+function exportIDPhotos() {
+  if (students.length === 0) {
+    alert('No student records available.');
+    return;
+  }
+
+  students.forEach((student, index) => {
+    if (student.idPhotoData) {
+      // Create a link element
+      const link = document.createElement('a');
+      link.href = student.idPhotoData;
+      link.download = `${student.fullName || 'student'}_${student.idNo}.png`;
+      
+      // Trigger download
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } else {
+      console.log(`No photo for student: ${student.fullName || student.idNo}`);
+    }
+  });
+}    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+// School fee information
+// Removed initialTotal so users can enter values freely
+const totalField = document.getElementById('Total');
+const balanceField = document.getElementById('Balance'); // Reference to the Balance field
+
+// Initialize total and balance as empty
+totalField.value = '';
+balanceField.value = '';
+
+// List of payment input IDs
+const paymentIds = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+
+// Function to update balance
+function updateBalance() {
+  let remaining = parseFloat(totalField.value);
+  if (isNaN(remaining)) remaining = 0; // fallback if total is empty or invalid
+
+  paymentIds.forEach(id => {
+    const paymentInput = document.getElementById(id);
+    const paymentValue = parseFloat(paymentInput.value);
+    if (!isNaN(paymentValue)) {
+      remaining -= paymentValue;
+    }
+  });
+  // Prevent negative balance
+  if (remaining < 0) remaining = 0;
+  balanceField.value = remaining.toFixed(2);
+}
+
+// Attach event listeners to each payment field
+paymentIds.forEach(id => {
+  document.getElementById(id).addEventListener('input', updateBalance);
+});
+
+    
+ 
+    
+    
+    
+    
+    
+    
+    
+    
+    
+function clearSystemData() {
+  if (confirm("Do you want to clear all data in the system?")) {
+    // Reset the form fields
+    document.getElementById('registrationForm').reset();
+
+    // Clear the students data from localStorage and the array
+    localStorage.removeItem('studentsData');
+    students.length = 0; // Empty the array
+
+    // Clear the search input and results
+    document.getElementById('searchInput').value = '';
+    document.getElementById('searchResults').innerHTML = '';
+
+    // Reset currentEditId
+    currentEditId = null;
+
+    // Generate a new ID
+    document.getElementById('idNo').value = generateID();
+
+    // Hide or clear image preview
+    document.getElementById('idPhotoPreview').style.display = 'none';
+
+    // Optionally hide sections if they are conditionally shown
+    document.getElementById('guardianInfo').style.display = 'none';
+    document.getElementById('transferInfo').style.display = 'none';
+
+    // Re-populate datalist
+    populateDatalist();
+
+    alert('All data has been cleared!');
+  }
+}
+    
+    
+    
+    
+
+    
+    
+    
+// function for EXTRACTING INDIVIDUAL ID 
+function saveCurrentStudentIDPhoto() {
+  if (!currentEditId) {
+    alert('No student is currently loaded. Please search for a student first.');
+    return;
+  }
+
+  const student = students.find(s => s.idNo === currentEditId);
+  if (!student) {
+    alert('Student not found.');
+    return;
+  }
+
+  if (!student.idPhotoData) {
+    alert('This student does not have an ID photo saved.');
+    return;
+  }
+
+  // Create a link to download the photo
+  const link = document.createElement('a');
+  link.href = student.idPhotoData;
+  const fileName = `${student.fullName || 'student'}_${student.idNo}.png`;
+  link.download = fileName;
+
+  // Trigger download
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+// function for extracting STUDENT PROFILE---------------------------------------------------------------------------------------
+    
+function saveStudentInfoAsPDF() {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+
+  const pageWidth = 210;
+  const pageHeight = 297;
+  const marginX = 10;
+  const marginY = 20;
+
+  // Collect data
+  const fullName = document.getElementById('fullname')?.value || 'Unknown';
+  const idPhotoSrc = document.getElementById('idPhotoPreview')?.src;
+
+  const personalFields = [
+    { label: 'Firstname', value: document.getElementById('firstName')?.value || '' },
+    { label: 'Surname', value: document.getElementById('surname')?.value || '' },
+    { label: 'ID No.', value: document.getElementById('idNo')?.value || '' },
+    { label: 'Status', value: document.getElementById('status')?.value || '' },
+    { label: 'Class', value: document.getElementById('Class')?.value || '' },
+    { label: 'Commencement Date', value: document.getElementById('Date')?.value || '' },
+    { label: 'DOB', value: document.getElementById('dob')?.value || '' },
+    { label: 'Sex', value: document.getElementById('Sex')?.value || '' },
+    { label: 'Home Province', value: document.getElementById('homeProvince')?.value || '' },
+    { label: 'District', value: document.getElementById('district')?.value || '' },
+    { label: 'Village', value: document.getElementById('village')?.value || '' },
+    { label: 'Residence', value: document.getElementById('residence')?.value || '' },
+    { label: 'Christianity', value: document.getElementById('christianity')?.value || '' },
+    { label: 'Living With', value: document.getElementById('Living')?.value || '' },
+  ];
+
+  const paymentFields = [
+    { label: 'Total School Fees Payable', value: document.getElementById('Total')?.value || '' },
+    { label: 'Outstanding Payment', value: document.getElementById('Balance')?.value || '' }, 
+        
+      // Spacer element for space
+    { label: '', value: '' },
+    
+    { label: '1st Payment', value: document.getElementById('A')?.value || '', refLabel: 'Ref', refValue: document.getElementById('A1')?.value || '' },
+    { label: '2nd Payment', value: document.getElementById('B')?.value || '', refLabel: 'Ref', refValue: document.getElementById('B1')?.value || '' },
+    { label: '3rd Payment', value: document.getElementById('C')?.value || '', refLabel: 'Ref', refValue: document.getElementById('C1')?.value || '' },
+    { label: '4th Payment', value: document.getElementById('D')?.value || '', refLabel: 'Ref', refValue: document.getElementById('D1')?.value || '' },
+    { label: '5th Payment', value: document.getElementById('E')?.value || '', refLabel: 'Ref', refValue: document.getElementById('E1')?.value || '' },
+    { label: '6th Payment', value: document.getElementById('F')?.value || '', refLabel: 'Ref', refValue: document.getElementById('F1')?.value || '' },
+    { label: '7th Payment', value: document.getElementById('G')?.value || '', refLabel: 'Ref', refValue: document.getElementById('G1')?.value || '' },
+    { label: '8th Payment', value: document.getElementById('H')?.value || '', refLabel: 'Ref', refValue: document.getElementById('H1')?.value || '' },
+  ];
+
+  // Draw Header
+  doc.setFontSize(20);
+  doc.setTextColor(0, 102, 204);
+  doc.setFont('Helvetica', 'bold');
+  doc.text('STUDENT PROFILE', pageWidth / 2, marginY + 5, { align: 'center' });
+   
+  // Separator line
+  doc.setDrawColor(0, 102, 204);
+  doc.setLineWidth(0.5);
+  doc.line(marginX, marginY + 15, pageWidth - marginX, marginY + 15);
+
+  // Personal Info Section
+  const sectionStartY = marginY + 20;
+  const startY = sectionStartY;
+  const lineHeight = 8;
+  const halfCount = Math.ceil(personalFields.length / 2);
+
+  const col1X = marginX + 2;
+  const col2X = marginX + 110;
+
+  // Personal Info Header Background
+  doc.setFillColor(220, 230, 250);
+  doc.rect(marginX, startY - 10, pageWidth - 2 * marginX, 10, 'F');
+
+  // Personal Info Header slightly above line
+  const personalInfoHeaderY = startY - 2; // move header 2 units above
+  doc.setFontSize(12);
+  doc.setTextColor(0);
+  doc.setFont('Helvetica', 'bold');
+  doc.text('Personal Information', marginX + 2, personalInfoHeaderY);
+
+  // Personal info fields
+  for (let i = 0; i < halfCount; i++) {
+    const yPos = startY + (i + 1) * lineHeight;
+    // Left column
+    doc.setFontSize(10);
+    doc.setFont('Helvetica', 'normal');
+    doc.setTextColor(0);
+    doc.text(`${personalFields[i].label}:`, col1X, yPos);
+    doc.setTextColor(0, 0, 255);
+    doc.text(`${personalFields[i].value}`, col1X + 40, yPos);
+    // Right column
+    const rightIdx = i + halfCount;
+    if (personalFields[rightIdx]) {
+      doc.setTextColor(0);
+      doc.text(`${personalFields[rightIdx].label}:`, col2X, yPos);
+      doc.setTextColor(0, 0, 255);
+      doc.text(`${personalFields[rightIdx].value}`, col2X + 40, yPos);
+    }
+  }
+    
+    
+
+  // Add ID Photo below personal info
+  const idPhotoX = marginX; // align to the left margin
+  const idPhotoY = startY + (halfCount + 1) * lineHeight + 10; // space below personal info
+  const idPhotoWidth = 50;
+  const idPhotoHeight = 50;
+
+  if (idPhotoSrc && idPhotoSrc.startsWith('data:image')) {
+    const img = new Image();
+    img.onload = () => {
+      doc.addImage(img, 'PNG', idPhotoX, idPhotoY, idPhotoWidth, idPhotoHeight);
+      generatePDF(idPhotoY + idPhotoHeight + 20); // proceed after image loads
+    };
+    img.src = idPhotoSrc;
+  } else {
+    generatePDF(idPhotoY + idPhotoHeight + 20);
+  }
+
+    
+    
+    
+      
+// function for extracting all documents in PDF---------------------------------------------------------------------------------------  
+  function generatePDF(nextY) {
+    const paymentStartY = nextY; // use the position after ID photo
+    const paymentHeaderY = paymentStartY - lineHeight;
+
+    const paymentLabelX = marginX + 2;
+    const paymentValueX = paymentLabelX + 50;
+    const refLabelX = paymentValueX + 50;
+    const refValueX = refLabelX + 30;
+
+    // Draw background for Payment Info
+    doc.setFillColor(240, 240, 240);
+    doc.rect(marginX, paymentHeaderY - 10, pageWidth - 2 * marginX, 10, 'F');
+
+    // Payment Header slightly above line
+    const paymentHeaderTextY = paymentHeaderY - 2; // move header 2 units above
+    doc.setFontSize(12);
+    doc.setTextColor(0);
+    doc.setFont('Helvetica', 'bold');
+    doc.text('School Fee Payment Information', marginX + 2, paymentHeaderTextY);
+
+    // Payment info entries
+    for (let i = 0; i < paymentFields.length; i++) {
+      const yPos = paymentStartY + i * lineHeight;
+
+      if (/^(1st|2nd|3rd|4th|5th|6th|7th|8th) Payment$/i.test(paymentFields[i].label)) {
+        doc.setTextColor(0);
+      } else {
+        doc.setTextColor(0, 0, 255);
+      }
+      doc.setFontSize(10);
+      doc.setFont('Helvetica', 'normal');
+      doc.text(`${paymentFields[i].label}:`, paymentLabelX, yPos);
+      doc.setTextColor(0);
+      doc.text(`${paymentFields[i].value}`, paymentValueX, yPos);
+      if (paymentFields[i].refLabel && paymentFields[i].refValue) {
+        if (paymentFields[i].refLabel.toLowerCase() === 'ref') {
+          doc.setTextColor(0);
+        } else {
+          doc.setTextColor(0, 0, 255);
+        }
+        doc.text(`${paymentFields[i].refLabel}:`, refLabelX, yPos);
+        doc.text(`${paymentFields[i].refValue}`, refValueX, yPos);
+      }
+    }
+
+    // Footer
+    const footerText = "School Online Registration System, designed by Moses Barigo 11111";
+    const footerFontSize = 8;
+    const footerY = pageHeight - 10;
+    doc.setFontSize(footerFontSize);
+    doc.setTextColor(0);
+    doc.text(footerText, pageWidth / 2, footerY, { align: 'center' });
+
+    // Save PDF
+    if (fullName) {
+      doc.save(`${fullName}_Info.pdf`);
+    } else {
+      doc.save(`Student_Info.pdf`);
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+// function for extracting CLASS LIST--------------------------------------------------------------------------------------  
+function generateClassListPdf() {
+  const classInput = document.getElementById('classPdfInput').value.trim();
+
+  if (!classInput) {
+    alert('Please enter a class or grade to generate the report.');
+    return;
+  }
+
+  if (!Array.isArray(students)) {
+    alert('Student data is not available.');
+    return;
+  }
+
+  // Parse input to determine grade and class
+  const classMatch = classInput.match(/^(\d+)([A-Za-z]?)$/);
+  if (!classMatch) {
+    alert('Invalid input format. Please enter grade only (e.g., "3") or grade and class (e.g., "3A").');
+    return;
+  }
+
+  const gradePart = classMatch[1]; // e.g., "3"
+  const classPart = classMatch[2]; // e.g., "A" or ""
+
+  // Filter students based on input
+  let matchedStudents = [];
+  if (classPart === '') {
+    // Only grade provided: include all students whose class starts with the grade
+    matchedStudents = students.filter(s => s.class && s.class.toString().startsWith(gradePart));
+  } else {
+    // Grade and class provided: match exact class
+    matchedStudents = students.filter(s => s.class && s.class.toString().toLowerCase() === (gradePart + classPart).toLowerCase());
+  }
+
+  if (matchedStudents.length === 0) {
+    alert('No students found for this selection.');
+    return;
+  }
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+
+  const pageWidth = 210;
+  const marginX = 10;
+  let startY = 20;
+
+  // Title
+  doc.setFontSize(9);
+  doc.setTextColor(0, 0, 0);
+  doc.text(`Class ${classInput} Student List`, pageWidth / 2, startY, { align: 'center' });
+  startY += 10;
+
+  // Table headers
+  const headers = ['Full Name', 'Sex', 'Class', 'Status', 'ID No.', 'Residence', 'Christianity', 'Province'];
+  const colWidths = [35, 15, 15, 25, 20, 30, 30, 25];
+
+  // Function to render headers
+  function renderHeaders() {
+    let currentX = marginX;
+    doc.setFontSize(11);
+    doc.setFont('Helvetica', 'bold');
+    headers.forEach((header, index) => {
+      doc.text(header, currentX + 2, startY);
+      currentX += colWidths[index];
+    });
+    startY += 8;
+  }
+
+  // Render headers
+  renderHeaders();
+
+  // Loop through filtered students
+  matchedStudents.forEach((student, index) => {
+    // Add new page if needed
+    if (startY > 280) {
+      doc.addPage();
+      startY = 20;
+      // Re-render title
+      doc.setFontSize(14);
+      doc.setTextColor(0, 0, 0);
+      doc.text(`Class ${classInput} Student List`, pageWidth / 2, startY, { align: 'center' });
+      startY += 10;
+      renderHeaders();
+    }
+
+    let currentX = marginX;
+    const rowY = startY;
+
+    const rowData = [
+      student.fullName || '',
+      student.class || '',
+      student.sex || '',
+      student.status || '',
+      student.idNo || '',
+      student.residence || '',
+      student.christianity || '',
+      student.homeProvince || ''
+    ];
+
+    // Highlight only odd rows (1st, 3rd, 5th, etc.)
+    if (index % 2 === 0) { // zero-based index: even index means 1st, 3rd, etc.
+      const rowHeight = 8;
+      doc.setFillColor(200, 255, 200); // Light green
+      doc.rect(marginX, rowY - 6, colWidths.reduce((a, b) => a + b, 0), rowHeight, 'F');
+    }
+
+    // Draw each cell
+    for (let i = 0; i < headers.length; i++) {
+      doc.setFont('Helvetica', 'normal');
+      doc.setTextColor(0, 0, 0);
+      doc.text(rowData[i], currentX + 2, rowY);
+      currentX += colWidths[i];
+    }
+    startY += 8;
+  });
+
+  // Save PDF
+  const fileName = `Class_${gradePart}${classPart}_Student_List.pdf`;
+  doc.save(fileName);
+}
+
+
+
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+// function for extracting PAYMENT LIST--------------------------------------------------------------------------------------      
+function generatePaymentPdf() {
+  const classInput = document.getElementById('classPdfInput').value.trim();
+
+  if (!classInput) {
+    alert('Please enter a class or grade to generate the Payment PDF.');
+    return;
+  }
+
+  // Determine if input is just a grade (e.g., "3") or grade+class (e.g., "3A")
+  const gradeMatch = classInput.match(/^(\d+)([A-Za-z]?)$/);
+  if (!gradeMatch) {
+    alert('Invalid input format. Please enter grade only (e.g., "3") or grade and class (e.g., "3A").');
+    return;
+  }
+
+  const gradePart = gradeMatch[1]; // e.g., "3"
+  const classPart = gradeMatch[2]; // e.g., "A" or ""
+
+  // Filter students based on input
+  let matchedStudents = [];
+  if (classPart === '') {
+    // Only grade provided: extract all students in this grade
+    matchedStudents = students.filter(s => s.class && s.class.toString().startsWith(gradePart));
+  } else {
+    // Grade and class provided: match exact class
+    matchedStudents = students.filter(s => s.class && s.class.toString().toLowerCase() === (gradePart + classPart).toLowerCase());
+  }
+
+  if (matchedStudents.length === 0) {
+    alert('No students found for this selection.');
+    return;
+  }
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+
+  const pageWidth = 210;
+  const marginX = 10;
+  let startY = 20;
+
+  // Title configuration
+  const titleFontSize = 10;
+  const headerFontSize = 10;
+  const titleColor = [0, 102, 204];
+
+  // Column headers and widths
+  const headers = ['Full Name', 'Class', 'Total', 'O/Standing', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th'];
+  const colWidths = [35, 15, 15, 27, 13, 13, 13, 13, 13, 13, 13, 13];
+
+  // Initialize accumulators
+  let totalSum = 0;
+  let balanceSum = 0;
+
+  // Function to render header
+  function renderHeader(yPosition, titleText) {
+    // Title
+    doc.setFontSize(titleFontSize);
+    doc.setTextColor(...titleColor);
+    doc.text(titleText, pageWidth / 2, yPosition, { align: 'center' });
+    yPosition += 10;
+
+    // Header background
+    let currentX = marginX;
+    doc.setFillColor(230, 230, 230);
+    headers.forEach((header, index) => {
+      doc.rect(currentX, yPosition - 8, colWidths[index], 8, 'F');
+      currentX += colWidths[index];
+    });
+
+    // Header text
+    currentX = marginX;
+    doc.setFontSize(headerFontSize);
+    doc.setFont('Helvetica', 'bold');
+    headers.forEach((header, index) => {
+      doc.text(header, currentX + 1, yPosition);
+      currentX += colWidths[index];
+    });
+
+    return yPosition + 8; // Return new Y position after header
+  }
+
+  // Render initial header
+  startY = renderHeader(startY, `Grade ${classInput} Payment Summary`);
+
+  // Set font for data rows
+  const dataFontSize = 10;
+  doc.setFontSize(dataFontSize);
+  doc.setFont('Helvetica', 'normal');
+
+  const maxY = 280;
+
+  // Iterate over students
+  matchedStudents.forEach(student => {
+    // Check if a new page is needed
+    if (startY + 8 > maxY) {
+      doc.addPage();
+      startY = 20;
+      startY = renderHeader(startY, `Grade ${classInput} Payment Details`);
+    }
+
+    let currentX = marginX;
+    const rowY = startY;
+
+    // Parse values for totals and balances, fallback to 0 if invalid
+    const totalValue = student.Total !== undefined ? Number(student.Total) : 0;
+    const balanceValue = student.Balance !== undefined ? Number(student.Balance) : 0;
+
+    // Accumulate totals
+    totalSum += totalValue;
+    balanceSum += balanceValue;
+
+    // Prepare data with fallback for missing values
+    const rowData = [
+      student.fullName || '',
+      student.class || '',
+      totalValue.toString(),
+      balanceValue.toString(),
+      student.A !== undefined ? student.A : '',
+      student.B !== undefined ? student.B : '',
+      student.C !== undefined ? student.C : '',
+      student.D !== undefined ? student.D : '',
+      student.E !== undefined ? student.E : '',
+      student.F !== undefined ? student.F : '',
+      student.G !== undefined ? student.G : '',
+      student.H !== undefined ? student.H : '',
+    ];
+
+    // Draw each cell
+    for (let i = 0; i < headers.length; i++) {
+      const text = rowData[i];
+      const displayText = !isNaN(text) && text !== '' ? Number(text).toLocaleString() : text;
+      doc.text(displayText, currentX + 1, rowY);
+      currentX += colWidths[i];
+    }
+
+    startY += 8;
+  });
+
+  // Add extra space before totals for visual separation
+  const spaceBetween = 8; // Adjust as needed
+  startY += spaceBetween;
+
+  // Check if new page needed before totals
+  if (startY + 8 > maxY) {
+    doc.addPage();
+    startY = 20;
+    startY = renderHeader(startY, `Grade ${classInput} Payment Details`);
+  }
+
+  // Draw the totals row
+  let currentX = marginX;
+  const summaryY = startY;
+
+  // Prepare the summary data
+  const summaryData = [
+    'Total',
+    '',
+    totalSum.toLocaleString(),
+    balanceSum.toLocaleString(),
+    '', '', '', '', '', '', '', ''
+  ];
+
+  // Set font for totals row
+  doc.setFont('Helvetica', 'bold');
+
+  for (let i = 0; i < headers.length; i++) {
+    const text = summaryData[i];
+    const displayText = !isNaN(text) && text !== '' ? text : text;
+    doc.text(displayText, currentX + 1, startY);
+    currentX += colWidths[i];
+  }
+
+const footerText = "School Online Registration System    Huonville Primary School     Designed by Moses Barigo";
+const footerY = 290; // Y position near the bottom
+const logoWidth = 30; // width of the logo in mm
+const logoHeight = 30; // height of the logo in mm
+const logoX = marginX; // start at left margin
+const logoY = footerY - logoHeight / 2; // vertically centered with footer
+
+
+
+// Adjust text position to the right of the logo
+const textX = logoX + logoWidth + 2; // 2mm padding after logo
+
+doc.setFontSize(8);
+doc.setTextColor(100);
+doc.text(footerText, textX, footerY); 
+    
+
+    
+  // Save the PDF
+  const fileName = `Grade_${gradePart}${classPart}_Payment_Details.pdf`;
+  doc.save(fileName);
+}
+    
+   
+    
+   
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+// function for extracting SCHOOL FEE SUMMARY-------------------------------------------------------------------------------------      
+function generateSchoolFeeSummary() {
+  if (!students || students.length === 0) {
+    alert('No student data available.');
+    return;
+  }
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+
+  const pageWidth = 210;
+  const marginX = 10;
+  let startY = 20;
+
+  // Title configuration
+  const titleFontSize = 12;
+  const headerFontSize = 12;
+  const titleColor = [0, 0, 200];
+
+  // Columns - added "Paid Fees" header
+  const headers = ['Grade/Class', 'Fees Payable', 'Fees Outstanding', 'Paid Fees'];
+  // Adjusted column widths accordingly
+  const colWidths = [50, 40, 40, 40];
+
+  // Data structures to accumulate totals
+  const classTotals = {}; // key: class, value: { totalPaid: number, totalBalance: number, totalPaidFees: number }
+  let grandTotalPaid = 0;
+  let grandTotalBalance = 0;
+  let grandTotalPaidFees = 0; // New grand total for "Paid Fees"
+
+  // Collect unique classes with proper grouping
+  students.forEach(s => {
+    if (s.class) {
+      const className = s.class.toString().trim();
+      const totalPaid = s.Total !== undefined ? Number(s.Total) : 0;
+      const balance = s.Balance !== undefined ? Number(s.Balance) : 0;
+
+      // Calculate Paid Fees for each student
+      const paidFees = totalPaid - balance;
+
+      if (!classTotals[className]) {
+        classTotals[className] = { totalPaid: 0, totalBalance: 0, totalPaidFees: 0 };
+      }
+      classTotals[className].totalPaid += totalPaid;
+      classTotals[className].totalBalance += balance;
+      classTotals[className].totalPaidFees += paidFees; // sum for class
+
+      grandTotalPaid += totalPaid;
+      grandTotalBalance += balance;
+      grandTotalPaidFees += paidFees; // sum for grand total
+    }
+  });
+
+  // Prepare array for sorted display
+  const classEntries = Object.entries(classTotals);
+  classEntries.sort((a, b) => a[0].localeCompare(b[0])); // Sort alphabetically by class
+
+  // Draw Title
+  doc.setFontSize(titleFontSize);
+  doc.setTextColor(...titleColor);
+  doc.text('School Fee Payment Summary by Class', pageWidth / 2, startY, { align: 'center' });
+  startY += 10;
+
+  // Function to draw headers
+  function drawTableHeader() {
+    let currentX = marginX;
+    doc.setFillColor(230, 230, 230);
+    headers.forEach((header, index) => {
+      doc.rect(currentX, startY - 8, colWidths[index], 8, 'F');
+      currentX += colWidths[index];
+    });
+    currentX = marginX;
+    doc.setFontSize(headerFontSize);
+    doc.setFont('Helvetica', 'bold');
+    headers.forEach((header, index) => {
+      doc.text(header, currentX + 1, startY);
+      currentX += colWidths[index];
+    });
+  }
+
+  // Draw headers
+  drawTableHeader();
+  startY += 8;
+
+  // Render each class
+  for (const [className, totals] of classEntries) {
+    if (startY + 8 > 280) {
+      doc.addPage();
+      startY = 20;
+      drawTableHeader();
+      startY += 8;
+    }
+
+    let currentX = marginX;
+    doc.setFont('Helvetica', 'normal');
+
+    // Class name
+    doc.text(className, currentX + 1, startY);
+    currentX += colWidths[0];
+
+    // Fees Payable
+    const totalPaidStr = totals.totalPaid.toLocaleString();
+    doc.text(totalPaidStr, currentX + 1, startY);
+    currentX += colWidths[1];
+
+    // Fees Outstanding
+    const totalBalanceStr = totals.totalBalance.toLocaleString();
+    doc.text(totalBalanceStr, currentX + 1, startY);
+    currentX += colWidths[2];
+
+    // Paid Fees (Fees Payable - Fees Outstanding)
+    const paidFees = totals.totalPaid - totals.totalBalance;
+    const paidFeesStr = paidFees.toLocaleString();
+    doc.text(paidFeesStr, currentX + 1, startY);
+
+    startY += 8;
+  }
+
+  // Add some space before totals
+  startY += 8;
+
+  // Check for page break before totals
+  if (startY + 8 > 280) {
+    doc.addPage();
+    startY = 20;
+    drawTableHeader();
+    startY += 8;
+  }
+
+  // Draw totals row with background
+  let currentX = marginX;
+  doc.setFillColor(200, 200, 200);
+  const totalRowWidth = colWidths.reduce((a, b) => a + b, 0);
+  doc.rect(marginX, startY - 8, totalRowWidth, 8, 'F');
+
+  // Draw totals text
+  doc.setFont('Helvetica', 'bold');
+
+  // "TOTAL" label
+  doc.text('Total', currentX + 1, startY);
+  currentX += colWidths[0];
+
+  // Total Fees Payable
+  const totalPaidStr = grandTotalPaid.toLocaleString();
+  doc.text(totalPaidStr, currentX + 1, startY);
+  currentX += colWidths[1];
+
+  // Total Fees Outstanding
+  const totalBalanceStr = grandTotalBalance.toLocaleString();
+  doc.text(totalBalanceStr, currentX + 1, startY);
+  currentX += colWidths[2];
+
+  // Total Paid Fees
+  const totalPaidFeesStr = grandTotalPaidFees.toLocaleString();
+  doc.text(totalPaidFeesStr, currentX + 1, startY);
+
+  // Save the PDF
+  const filename = 'School_Fee_Payment_Summary.pdf';
+  doc.save(filename);
+}
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+// Function for Deleting current student record-----------------------------------------------------------------------------------
+document.getElementById('deleteBtn').addEventListener('click', () => {
+  if (!currentEditId) {
+    alert('No student is currently loaded to delete.');
+    return;
+  }
+  if (confirm('Are you sure you want to delete this student record?')) {
+    const index = students.findIndex(s => s.idNo === currentEditId);
+    if (index > -1) {
+      students.splice(index, 1); // Remove from array
+      localStorage.setItem('studentsData', JSON.stringify(students));
+      document.getElementById('output').innerHTML = '<p>Record deleted successfully!</p>';
+      clearForm(); // Reset form after deletion
+    } else {
+      alert('Record not found.');
+    }
+  }
+});
+    
+    
+    
+    
+    
+    
+    
+    
+ 
+    
+    
+    
+ // ID  card code
+async function generateIDCard() {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  const pageW = 210, pageH = 297;
+  
+  // Retrieve student info
+  const getVal = (id) => document.getElementById(id)?.value || '';
+  const fullName = getVal('fullname') || 'Unknown';
+  const classVal = getVal('Class');
+  const idNo = getVal('idNo');
+  const residence = getVal('residence');
+  const dob = getVal('dob');
+  const Sex = getVal('Sex');
+
+  const getSrc = (id) => document.getElementById(id)?.src;
+  const [bgSrc, logoSrc, photoSrc] = ['backgroundImage', 'schoolLogo', 'idPhotoPreview'].map(getSrc);
+
+  const cardW = 90, cardH = 50;
+  const startX = (pageW - cardW) / 2, startY = (pageH - cardH) / 2;
+
+  const loadImage = (src) => new Promise((res) => {
+    if (!src || !src.startsWith('data:image')) return res(null);
+    const img = new Image();
+    img.crossOrigin = 'Anonymous';
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      c.width = img.width; c.height = img.height;
+      c.getContext('2d').drawImage(img, 0, 0);
+      res(c.toDataURL('image/png'));
+    };
+    img.onerror = () => res(null); img.src = src;
+  });
+
+  const [bgData, logoData, photoData] = await Promise.all([bgSrc, logoSrc, photoSrc].map(loadImage));
+
+  if (bgData) doc.addImage(bgData, 'PNG', startX, startY, cardW, cardH);
+  
+  const logoX = startX + 2, logoY = startY + 2, logoW = 20, logoH = 20;
+  const photoW = 43;
+  const photoNaturalW = document.getElementById('idPhotoPreview')?.naturalWidth || photoW;
+  const photoNaturalH = document.getElementById('idPhotoPreview')?.naturalHeight || photoW;
+  const photoH = (photoW / photoNaturalW) * photoNaturalH;
+  const photoX = startX + cardW - photoW - 1, photoY = startY + 12;
+
+  if (logoData) doc.addImage(logoData, 'PNG', logoX, logoY, logoW, logoH);
+  if (photoData) doc.addImage(photoData, 'PNG', photoX, photoY, photoW, photoH);
+
+  // Border and address
+  doc.setDrawColor(0).setLineWidth(0.5).rect(startX, startY, cardW, cardH);
+  const centerX = startX + cardW / 2;
+  doc.setFontSize(8).setFont('Helvetica', 'normal')
+     .text('Huonville Primary School P.O.Box 2019 Lae Morobe province', centerX, startY + 5, { align: 'center' });
+  
+  // Expiry date
+  const expiryY = startY + cardH - 2;
+  doc.text('Expiry Date: 31/01/2026', startX + 2, expiryY);
+
+  // Student details
+  const addDetails = () => {
+    const x = startX + 2, yStart = startY + 12;
+    const lineH = 5, sizeLarge = 11;
+    let y = yStart + sizeLarge / 2;
+
+    doc.setFontSize(sizeLarge).setFont('Helvetica', 'normal').text(`ID: ${idNo}`, x, y);
+    y += lineH; doc.setFont('Helvetica', 'bold').text(`Name: ${fullName}`, x, y);
+    y += lineH; doc.setFont('Helvetica', 'normal').text(`Sex: ${Sex}`, x, y);
+    y += lineH; doc.text(`DOB: ${dob}`, x, y);
+    y += lineH; doc.text(`Class: ${classVal}`, x, y);
+    y += lineH; doc.text(`Res: ${residence}`, x, y);
+  };
+  addDetails();
+
+  // Save PDF
+  const filename = `${fullName.replace(/[\\/:*?"<>|]/g, '_')}_ID_Card.pdf`;
+  doc.save(filename);
+}
+
+
+
+
+
+
+
+
+
+
+
+function generateStatisticsPdf() {
+  const categories = [
+    { title: 'Registration Status', key: 'status' },
+    { title: 'Student Population Statistics', key: 'class' },
+    { title: 'Home Province', key: 'homeProvince' },
+    { title: 'Home District', key: 'district' },
+    { title: 'Place of Residence', key: 'residence' },
+    { title: 'Christianity', key: 'christianity' },
+    { title: 'Now living with', key: 'Living' },
+  ];
+
+  // Initialize counters
+  const categoryLabelCounts = {}; // { categoryTitle: { label: { male: count, female: count } } }
+  const totalStudentsPerCategory = {}; // { categoryTitle: totalCount }
+  const totalMalesPerCategory = {}; // { categoryTitle: totalMale }
+  const totalFemalesPerCategory = {}; // { categoryTitle: totalFemale }
+
+  students.forEach(student => {
+    categories.forEach(cat => {
+      const label = student[cat.key] || 'Unknown';
+
+      if (!categoryLabelCounts[cat.title]) categoryLabelCounts[cat.title] = {};
+      if (!categoryLabelCounts[cat.title][label]) categoryLabelCounts[cat.title][label] = { male: 0, female: 0 };
+
+      const sex = student.sex && typeof student.sex === 'string' ? student.sex.toLowerCase() : null;
+      if (sex === 'male' || sex === 'female') {
+        categoryLabelCounts[cat.title][label][sex] = (categoryLabelCounts[cat.title][label][sex] || 0) + 1;
+
+        // Update total male/female counts for the category
+        totalMalesPerCategory[cat.title] = (totalMalesPerCategory[cat.title] || 0) + (sex === 'male' ? 1 : 0);
+        totalFemalesPerCategory[cat.title] = (totalFemalesPerCategory[cat.title] || 0) + (sex === 'female' ? 1 : 0);
+      }
+    });
+  });
+
+  // Calculate total students per category
+  Object.keys(categoryLabelCounts).forEach(catTitle => {
+    totalStudentsPerCategory[catTitle] = 0;
+    Object.values(categoryLabelCounts[catTitle]).forEach(counts => {
+      totalStudentsPerCategory[catTitle] += (counts.male || 0) + (counts.female || 0);
+    });
+  });
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  const pageWidth = 210;
+  const pageHeight = 297;
+  const marginX = 10;
+  const marginY = 20;
+  let currentY = marginY;
+  let pageNumber = 1;
+
+  // Helper function to add footer with page number and custom text
+  function addFooter() {
+    const footerText = "School Registration System    Huonville Primary School     Designed by Moses Barigo";
+    const footerY = pageHeight - 10;
+    // Add footer text centered
+    doc.setFontSize(8);
+    doc.setTextColor(100);
+    doc.text(footerText, pageWidth / 2, footerY, { align: 'center' });
+    // Add page number centered at bottom
+    doc.setFontSize(8);
+    doc.setTextColor(0);
+    doc.text(`Page ${pageNumber}`, pageWidth / 2, footerY + 4, { align: 'center' });
+  }
+
+  // Title
+  doc.setFontSize(14);
+  doc.setTextColor(0, 0, 128);
+  doc.text("Students' Demographics Summary", pageWidth / 2, currentY, { align: 'center' });
+  currentY += 10;
+
+  // Set font size for all data rows to be consistent
+  doc.setFontSize(10);
+
+  // Generate table for each category
+  categories.forEach(cat => {
+    if (currentY + 50 > pageHeight - marginY) {
+      addFooter();
+      doc.addPage();
+      pageNumber++;
+      currentY = marginY;
+      // Redraw title on new page
+      doc.setFontSize(14);
+      doc.setTextColor(0, 0, 128);
+      doc.text("Students' Demographics Summary", pageWidth / 2, currentY, { align: 'center' });
+      currentY += 10;
+      // Reset font size
+      doc.setFontSize(10);
+    }
+
+    // Category title
+    doc.setFontSize(12);
+    doc.setTextColor(0, 102, 204);
+    doc.text(cat.title, marginX, currentY);
+    currentY += 4;
+
+    const labelCounts = categoryLabelCounts[cat.title] || {};
+    const labels = Object.keys(labelCounts);
+    const totalCountForCategory = totalStudentsPerCategory[cat.title] || 0;
+
+    // Prepare data rows
+    const dataRows = labels.map(label => {
+      const counts = labelCounts[label];
+      const maleCount = counts.male || 0;
+      const femaleCount = counts.female || 0;
+      const totalLabelCount = maleCount + femaleCount;
+      const perc = totalCountForCategory > 0 ? Math.round((totalLabelCount / totalCountForCategory) * 100) : 0;
+      return {
+        label,
+        maleCount,
+        femaleCount,
+        totalLabelCount,
+        perc,
+      };
+    });
+
+    // Find max/min percentages for coloring
+    const percArray = dataRows.map(r => r.perc);
+    const maxPerc = Math.max(...percArray);
+    const minPerc = Math.min(...percArray);
+
+    // Column widths
+    const labelColWidth = 50;
+    const maleColWidth = 25;
+    const femaleColWidth = 25;
+    const noStudentsColWidth = 30;
+    const percentColWidth = 45;
+    const columnSpacing = 4;
+
+    // Draw header row
+    let x = marginX;
+    const yHeader = currentY;
+    const headerFillColor = [220, 220, 220];
+
+    // Headers
+    doc.setFillColor(...headerFillColor);
+    doc.rect(x, yHeader, labelColWidth, 6, 'F');
+    doc.setTextColor(0);
+    doc.setFontSize(11);
+    doc.text('Category', x + 2, yHeader + 4);
+    x += labelColWidth + columnSpacing;
+
+    // Male header
+    doc.setFillColor(...headerFillColor);
+    doc.rect(x, yHeader, maleColWidth, 6, 'F');
+    doc.text('Male', x + 2, yHeader + 4);
+    x += maleColWidth + columnSpacing;
+
+    // Female header
+    doc.setFillColor(...headerFillColor);
+    doc.rect(x, yHeader, femaleColWidth, 6, 'F');
+    doc.text('Female', x + 2, yHeader + 4);
+    x += femaleColWidth + columnSpacing;
+
+    // No. of Students header
+    doc.setFillColor(...headerFillColor);
+    doc.rect(x, yHeader, noStudentsColWidth, 6, 'F');
+    doc.text('No. Of Students', x + 2, yHeader + 4);
+    x += noStudentsColWidth + columnSpacing;
+
+    // Percentage header
+    doc.setFillColor(...headerFillColor);
+    doc.rect(x, yHeader, percentColWidth, 6, 'F');
+    doc.text('Percentage', x + 2, yHeader + 4);
+    x += percentColWidth + columnSpacing;
+
+    currentY = yHeader + 6;
+
+    // Draw data rows
+    dataRows.forEach(row => {
+      if (currentY + 6 > pageHeight - marginY) {
+        addFooter();
+        doc.addPage();
+        pageNumber++;
+        currentY = marginY;
+        // Re-draw headers
+        x = marginX;
+        const yHeader = currentY;
+        doc.setFillColor(...headerFillColor);
+        doc.rect(x, yHeader, labelColWidth, 6, 'F');
+        doc.setTextColor(0);
+        doc.setFontSize(11);
+        doc.text('Category', x + 2, yHeader + 4);
+        x += labelColWidth + columnSpacing;
+
+        doc.setFillColor(...headerFillColor);
+        doc.rect(x, yHeader, maleColWidth, 6, 'F');
+        doc.text('Male', x + 2, yHeader + 4);
+        x += maleColWidth + columnSpacing;
+
+        doc.setFillColor(...headerFillColor);
+        doc.rect(x, yHeader, femaleColWidth, 6, 'F');
+        doc.text('Female', x + 2, yHeader + 4);
+        x += femaleColWidth + columnSpacing;
+
+        doc.setFillColor(...headerFillColor);
+        doc.rect(x, yHeader, noStudentsColWidth, 6, 'F');
+        doc.text('No. Of Students', x + 2, yHeader + 4);
+        x += noStudentsColWidth + columnSpacing;
+
+        doc.setFillColor(...headerFillColor);
+        doc.rect(x, yHeader, percentColWidth, 6, 'F');
+        doc.text('Percentage', x + 2, yHeader + 4);
+        x += percentColWidth + columnSpacing;
+
+        currentY = yHeader + 6;
+      }
+
+      let xPos = marginX;
+      // Category label
+      doc.rect(xPos, currentY, labelColWidth, 6);
+      doc.text(row.label, xPos + 2, currentY + 4);
+      xPos += labelColWidth + columnSpacing;
+
+      // Male count
+      doc.rect(xPos, currentY, maleColWidth, 6);
+      doc.text(row.maleCount.toString(), xPos + 2, currentY + 4);
+      xPos += maleColWidth + columnSpacing;
+
+      // Female count
+      doc.rect(xPos, currentY, femaleColWidth, 6);
+      doc.text(row.femaleCount.toString(), xPos + 2, currentY + 4);
+      xPos += femaleColWidth + columnSpacing;
+
+      // No. of students
+      doc.rect(xPos, currentY, noStudentsColWidth, 6);
+      doc.text(row.totalLabelCount.toString(), xPos + 2, currentY + 4);
+      xPos += noStudentsColWidth + columnSpacing;
+
+      // Percentage bar
+      const percentCellX = xPos;
+      const percentCellY = currentY;
+      const percentCellWidth = percentColWidth;
+      const percentCellHeight = 6;
+      doc.rect(percentCellX, percentCellY, percentCellWidth, percentCellHeight);
+
+      const barMaxWidth = 30;
+      const barX = percentCellX + 2;
+      const barY = percentCellY + 2;
+      const barHeight = 3;
+      const barWidth = (row.perc / 100) * barMaxWidth;
+
+      // Background bar
+      doc.setFillColor(220);
+      doc.rect(barX, barY, barMaxWidth, barHeight, 'F');
+
+      // Bar fill based on max/min
+      let barColor = [0, 102, 204];
+      if (row.perc === maxPerc) barColor = [0, 128, 0];
+      if (row.perc === minPerc) barColor = [0, 0, 0];
+
+      // Draw fill bar
+      doc.setFillColor(...barColor);
+      doc.rect(barX, barY, barWidth, barHeight, 'F');
+
+      // Percentage text
+      const percText = `${row.perc}%`;
+      const textX = percentCellX + percentColWidth - 10;
+      const textY = percentCellY + 4;
+      doc.setTextColor(0);
+      doc.text(percText, textX, textY);
+
+      currentY += 6;
+    });
+
+    // Add footer row: "Total" without word "Total" at right, aligned properly
+    if (currentY + 6 > pageHeight - marginY) {
+      addFooter();
+      doc.addPage();
+      pageNumber++;
+      currentY = marginY;
+    }
+
+    // Draw the footer "Total" row
+    const totalRowY = currentY;
+    let colX = marginX;
+
+    // "Total" label cell
+    const totalLabelWidth = labelColWidth;
+    const totalLabelHeight = 6;
+    doc.setFillColor(200);
+    doc.rect(colX, totalRowY, totalLabelWidth, totalLabelHeight, 'F');
+    doc.setTextColor(0);
+    doc.setFontSize(11);
+    doc.text('Total', colX + 2, totalRowY + 4);
+    colX += totalLabelWidth + columnSpacing;
+
+    // Male total cell
+    const totalMaleCount = totalMalesPerCategory[cat.title] || 0;
+    const totalMaleX = colX;
+    const totalMaleWidth = maleColWidth;
+    // Border
+    doc.rect(totalMaleX, totalRowY, totalMaleWidth, totalLabelHeight);
+    // Text
+    doc.setTextColor(0, 0, 255);
+    doc.text(totalMaleCount.toString(), totalMaleX + 2, totalRowY + 4);
+    colX += totalMaleWidth + columnSpacing;
+
+    // Female total cell
+    const totalFemaleCount = totalFemalesPerCategory[cat.title] || 0;
+    const totalFemaleX = colX;
+    const totalFemaleWidth = femaleColWidth;
+    // Border
+    doc.rect(totalFemaleX, totalRowY, totalFemaleWidth, totalLabelHeight);
+    // Text
+    doc.text(totalFemaleCount.toString(), totalFemaleX + 2, totalRowY + 4);
+    colX += totalFemaleWidth + columnSpacing;
+
+    // Total students (sum of male + female)
+    const totalStudentsCount = totalStudentsPerCategory[cat.title] || 0;
+    const totalStudentsX = colX;
+    const totalStudentsWidth = noStudentsColWidth;
+    // Border
+    doc.rect(totalStudentsX, totalRowY, totalStudentsWidth, totalLabelHeight);
+    // Text
+    doc.text(totalStudentsCount.toString(), totalStudentsX + 2, totalRowY + 4);
+
+    currentY += 6 + 10; // spacing after each category
+  });
+
+  // Add footer to last page
+  addFooter();
+
+  // Save PDF
+  doc.save('Students_Demographics_Summary.pdf');
+}  
+    
+
+    
+
+
+
+    </script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+     
+    
+     
+    
+    
+    
+    
+        <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>School Registration System</title>
+<!-- Your existing styles -->
+<style>
+  /* Include your current styles here */
+
+  /* Additional styles for login overlay */
+  #loginOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+  }
+
+  #loginContainer {
+    background-color: #fff;
+    padding: 30px 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    width: 300px;
+    max-width: 90%;
+  }
+
+  h4 {
+    color: blue;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+  }
+
+  /* Style for the input fields with glow effect */
+  input[type="password"],
+  input[type="text"] {
+    display: block; /* Make each input on its own line */
+    width: 300px; /* Adjust as needed */
+    padding: 8px 12px;
+    margin-bottom: 10px; /* Small space between inputs */
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    box-sizing: border-box;
+    border-color: green;
+    /* Add glow effect */
+    box-shadow: 0 0 5px 1px green;
+    transition: box-shadow 0.3s ease;
+  }
+
+  /* Optional: Enhance glow on focus */
+  input[type="password"]:focus,
+  input[type="text"]:focus {
+    box-shadow: 0 0 6px 2px green;
+  }
+</style>
+</head>
+<body>
+
+<!-- Login Overlay -->
+<div id="loginOverlay">
+  <div id="loginContainer">
+    <img src="Images/logos.PNG" alt="School Logo" class="school-logo" />
+    <h4>Welcome to Huonville Primary School Registration System</h4>
+    <h3>Login to Your Account</h3>
+    <form id="loginForm" onsubmit="return handleLogin(event)">
+      <div class="login-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" required placeholder="Enter username" />
+      </div>
+      <div class="login-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" required placeholder="Enter password" />
+      </div>
+      <button type="submit">Login</button>
+    </form>
+  </div>
+</div>
+
+<!-- Your existing content (school registration system) -->
+<div id="mainContent" style="display: none;">
+  <!-- Your current registration form and content here -->
+  <!-- ... existing code ... -->
+
+  
+</div>
+
+<script>
+  let inactivityTimeout;
+
+  // Function to show login overlay
+  function showLogin() {
+    document.getElementById('loginOverlay').style.display = 'flex';
+    document.getElementById('mainContent').style.display = 'none';
+  }
+
+  // Function to show main content
+  function showMain() {
+    document.getElementById('loginOverlay').style.display = 'none';
+    document.getElementById('mainContent').style.display = 'block';
+    resetInactivityTimer();
+  }
+
+  // Function to handle login validation
+  function handleLogin(e) {
+    e.preventDefault();
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value.trim();
+
+    // Simple authentication check
+    if (username === 'admin' && password === 'password') {
+      alert('Login successful!');
+      
+      // Store login timestamp
+      localStorage.setItem('loggedInAt', Date.now());
+      localStorage.setItem('isLoggedIn', 'true');
+
+      showMain();
+    } else {
+      alert('Invalid username or password.');
+    }
+    return false;
+  }
+
+  // Function to handle logout (clear login info)
+  function logout() {
+    localStorage.removeItem('isLoggedIn');
+    localStorage.removeItem('loggedInAt');
+    showLogin();
+  }
+
+  // Function to reset inactivity timer
+  function resetInactivityTimer() {
+    clearTimeout(inactivityTimeout);
+    inactivityTimeout = setTimeout(() => {
+      alert('Session expired due to inactivity.');
+      logout();
+    }, 30 * 60 * 1000); // 30 minutes
+  }
+
+  // Function to initialize session
+  function init() {
+    const isLoggedIn = localStorage.getItem('isLoggedIn');
+    if (isLoggedIn === 'true') {
+      showMain();
+    } else {
+      showLogin();
+    }
+
+    // Add activity listeners to reset timer
+    document.addEventListener('mousemove', resetInactivityTimer);
+    document.addEventListener('keydown', resetInactivityTimer);
+    document.addEventListener('click', resetInactivityTimer);
+    document.addEventListener('scroll', resetInactivityTimer);
+  }
+
+  window.onload = init;
+</script>
+
+    
+
+    
+    
+</body>
+</html>
+    
+    
+    
+
+   
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
